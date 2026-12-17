@@ -49,4 +49,4 @@ Enguerrand Michon, independent researcher, Lyon. Profile: [github.com/Eone162116
 
 ## Licence
 
-No licence has been granted yet: until one is added, all rights are reserved.
+Text (manuscript, protocols, README): [CC BY 4.0](LICENSE). Code in `tools/`: [MIT](tools/audit-integrite/LICENSE).
