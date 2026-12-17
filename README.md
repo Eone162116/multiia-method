@@ -1,22 +1,52 @@
 # multiia-method
 
-Working draft of a methods manuscript on a preregistered multi-agent framework for empirical inference under degeneracy, together with the protocol that governed its principal cases and its proposed revision.
+**A preregistered multi-agent workflow for empirical inference under degeneracy: how to use several AI systems in research without letting them rescue a dead hypothesis.**
 
-**Status: working draft v0.5.1 (11 November 2026).** The manuscript contains open items marked `[TO CONFIRM]`, `[TO INSERT]`, `[TO DECIDE]`, `[TO COMPLETE]`, `[TO VERIFY]`, `[TO DISCUSS]`, `[TO WRITE]` or `[PROPOSAL]`. It is not a submitted or published paper, and no journal submission or archive deposit has been made. This repository is the only place where it is published.
+Working draft of a methods manuscript (v0.5.2-draft, December 2026), the protocol that governed its cases, and deterministic audit scripts. Not submitted, not peer reviewed; this repository is the only place it is published.
 
-## Contents
+## The question
 
-- `manuscript/` — the draft (Markdown). Section 1.2 lists every application of the protocol to date, including development and illustrative cases not retained as principal evidence.
-- `protocol/protocole_recherche_multiIA_v2.2_FINAL_2026-08-31.md` — the protocol that governed the principal cases (MaNGA second case, CMS, TESS, GWOSC).
-- `protocol/protocole_recherche_multiIA_v2.3_DRAFT_2026-11-09.md` — a proposed revision, not frozen: it merges an amendment of 29 July 2026, adds failure mode F13, and updates a provenance note.
-- `SHA256SUMS.txt` — SHA-256 of the three files above.
+Generative AI makes another analysis almost free. That is a problem for inference: a null result can quietly trigger a new statistic, a benchmark can be selected with the classifier it later evaluates, and the archived script can drift from the code that produced the number. This project asks whether a multi-AI research workflow can be structured so that rejection, ambiguity and non-identifiability stay terminal outcomes instead of prompts for a rescue.
 
-## Things a reader should know
+## Method
 
-- The protocol history is not linear: an amendment of 29 July 2026 (principles P10 and P11, an accessible-verifier requirement, failure mode F14) was merged into the protocol only on 9 November 2026, after the principal cases had been closed. See sections 1.2 and 8.1 of the manuscript.
-- The only result that is both prospective and unresolved is the TESS case; it has no adjudication horizon and is not counted as evidence.
-- All applications were designed and executed by one author with several AI systems (see the use-of-AI declaration in the manuscript). None has been independently reproduced.
+Generation and validation are separated; truth must come from an exogenous source where possible; degeneracy is tested by passing ordinary (null) models through the identical code and observational operator; stopping rules are frozen before data; and the executable path (code, inputs, seeds, environment, hashes) is part of the result.
 
-## Rights
+## Results
+
+| Case | Data | Preregistered outcome |
+|---|---|---|
+| Galaxy kinematics | MaNGA DR17, 195 disc galaxies | Observed median n_g = +0.766 (95 % CI [+0.617, +0.985]). An ordinary disc with no intrinsic gradient, forward-modelled through the same pipeline, gives +0.752. Claim **closed as non-identifiable**, not rescued. The companion paper was rejected by MNRAS. |
+| Particle physics benchmark | CMS open dimuon data | First benchmark **rejected before analysis** as circular; corrected exogenous benchmark passed 3/3 constraints. |
+| Exoplanet candidate | TESS TOI 7698.01 | Frozen verdict SURVIVE; **pending** external adjudication, not counted as evidence. |
+| Gravitational waves | GWOSC O4b strain, PyCBC matched filter | **Failed** its transfer criterion; failure accepted, no post hoc rescue. |
+
+What this supports is narrow: not that one method transfers across domains (it did not), but that the workflow kept every outcome, including its own failures, auditable. Section 1.2 of the manuscript lists every application of the protocol, including those not retained.
+
+## What is in the repository
+
+- `manuscript/`: the draft (Markdown). Open items are marked `[TO CONFIRM]`, `[TO INSERT]`, etc.
+- `protocol/`: protocol v2.2 FINAL (governed the principal cases) and v2.3 DRAFT (proposed revision, not frozen).
+- `tools/audit-integrite/`: deterministic checks for DOIs, open-item markers and SHA-256 manifests.
+- `SHA256SUMS.txt`: hashes of the manuscript, protocols and audit tools.
+
+## Reproduce / check
+
+```bash
+python tools/audit-integrite/audit_sha.py SHA256SUMS.txt        # 7 PASS expected
+python tools/audit-integrite/audit_marqueurs.py manuscript/*.md  # lists open [TO ...] items
+```
+
+The case analyses themselves (MaNGA, CMS, TESS, GWOSC) are not yet published.
+
+## Caveats a reader should know
+
+The protocol history is not linear: an amendment of 29 July 2026 was merged only on 9 November 2026, after the principal cases were closed. All work was designed by one author and executed with several AI systems (declared in the manuscript). Nothing has been independently reproduced.
+
+## Author
+
+Enguerrand Michon, independent researcher, Lyon. Profile: [github.com/Eone162116](https://github.com/Eone162116).
+
+## Licence
 
 No licence has been granted yet: until one is added, all rights are reserved.
