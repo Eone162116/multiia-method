@@ -29,6 +29,7 @@ What this supports is narrow: not that one method transfers across domains (it d
 - `protocol/`: protocol v2.2 FINAL (governed the principal cases) and v2.3 DRAFT (proposed revision, not frozen).
 - `tools/audit-integrite/`: deterministic checks for DOIs, open-item markers and SHA-256 manifests.
 - `SHA256SUMS.txt`: hashes of the manuscript, protocols and audit tools.
+- `ERRATA.md`: corrections to hashed files, which are left unchanged so their hashes still verify.
 
 ## Reproduce / check
 
